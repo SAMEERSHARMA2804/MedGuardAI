@@ -1,0 +1,6 @@
+age,cholesterol,blood_pressure,smoking,disease
+45,230,140,1,1
+54,250,150,0,1
+60,210,120,1,0
+39,190,130,0,0
+50,240,145,1,1
