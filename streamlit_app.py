@@ -16,7 +16,7 @@ st.title("🩺 MedGuardAI – Intelligent Health Risk Predictor")
 st.write("An AI-powered health risk prediction app using ML and Explainable AI.")
 
 # Load dataset
-df = pd.read_csv('data/heart.csv')
+df = pd.read_csv('heart.csv')
 st.subheader("Sample Dataset")
 st.dataframe(df.head())
 
@@ -43,7 +43,7 @@ bp = st.number_input("Blood Pressure", 80, 200, 120)
 smoke = st.selectbox("Smoking", ["No", "Yes"])
 smoke_val = 1 if smoke == "Yes" else 0
 
-input_data = np.array([[age, chol, bp, smoke_val]])
+input_data = pd.DataFrame([[age, chol, bp, smoke_val]], columns=["age", "cholesterol", "blood_pressure", "smoking"])
 pred = ensemble.predict(input_data)[0]
 risk = "High" if pred == 1 else "Low"
 
@@ -53,4 +53,7 @@ st.info(f"🧠 Predicted Disease Risk: **{risk}**")
 st.subheader("📊 Explainable AI (SHAP)")
 explainer = shap.Explainer(ensemble.predict, X_test)
 shap_values = explainer(X_test[:1])
-st.pyplot(shap.plots.waterfall(shap_values[0], show=False))
+shap.plots.waterfall(shap_values[0], show=False)
+import matplotlib.pyplot as plt
+st.pyplot(plt.gcf())
+plt.close()
