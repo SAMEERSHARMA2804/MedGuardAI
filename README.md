@@ -48,3 +48,9 @@ The CSV is expected to contain the columns **age**, **cholesterol**, **blood_pre
 - There is no independent train/test evaluation or clinical validation in the current app.
 - Coefficients show model weights, not causal effects or medical importance.
 - A real health application would require representative, consented data, rigorous validation, bias analysis, privacy controls, clinical oversight, and regulatory review.
+
+## Quality checks
+
+[![Python CI](https://github.com/SAMEERSHARMA2804/MedGuardAI/actions/workflows/ci.yml/badge.svg)](https://github.com/SAMEERSHARMA2804/MedGuardAI/actions/workflows/ci.yml)
+
+Run the dataset integrity test with `pip install -r requirements.txt pytest` followed by `pytest -q`. This only checks the tiny demo dataset's structure. It does not provide clinical validation, and the app must not be used for diagnosis or treatment decisions.
